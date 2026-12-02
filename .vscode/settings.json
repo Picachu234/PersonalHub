@@ -1,0 +1,15 @@
+{
+  "dotnet.defaultSolution": "PersonalHub.slnx",
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "frontend/node_modules": true,
+    "frontend/dist": true
+  },
+  "search.exclude": {
+    "**/bin/**": true,
+    "**/obj/**": true,
+    "frontend/node_modules/**": true,
+    "frontend/dist/**": true
+  }
+}

@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET build outputs
+**/bin/
+**/obj/
+*.tmp
+
+# Frontend dependencies and generated production bundle
+frontend/node_modules/
+frontend/dist/
+
+# VS Code workspace state
+.vscode/*.local.json
+
+# OS/editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

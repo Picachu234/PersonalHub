@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build frontend",
+      "type": "npm",
+      "script": "build",
+      "path": "frontend",
+      "group": "build",
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "Build .NET solution",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "PersonalHub.slnx"],
+      "dependsOn": "Build frontend",
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}
