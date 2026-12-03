@@ -1,20 +1,25 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
+/* Общие токены, шрифты и базовые стили */
 :root {
     font-family: Inter, "Segoe UI", sans-serif;
-    color: #e7e9f1;
-    background: #101116;
+    color: var(--text);
+    background: var(--bg);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    --bg: #101116;
-    --sidebar: #15161d;
-    --panel: #191a23;
-    --panel-hover: #20212c;
-    --border: #292a35;
-    --muted: #787a8d;
-    --text: #e7e9f1;
-    --accent: #9b8cff;
+    --bg: #f3eafa;
+    --sidebar: #e4e4fa;
+    --panel: #fffaff;
+    --panel-hover: #f4e6fb;
+    --border: #8063c7;
+    --muted: #706783;
+    --text: #302744;
+    --accent: #dc55aa;
+    --accent-cyan: #51bbd0;
+    --accent-violet: #6244d8;
+    --accent-pink-soft: #f7c9e8;
+    --window-shadow: #c9b5e8;
 }
 
 * {
@@ -36,10 +41,14 @@ button {
     color: inherit;
 }
 
+/* Каркас приложения: боковая панель, шапка и рабочая область */
 .app-shell {
     display: flex;
     min-height: 100vh;
-    background: radial-gradient(ellipse at 70% 0%, rgba(107, 88, 190, 0.08), transparent 35%), var(--bg);
+    background-color: var(--bg);
+    background-image: linear-gradient(rgba(111, 84, 177, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 84, 177, 0.045) 1px, transparent 1px);
+    background-size: 12px 12px;
+    color: var(--text);
 }
 
 .sidebar {
@@ -49,7 +58,7 @@ button {
     flex-direction: column;
     padding: 26px 15px 16px;
     background: var(--sidebar);
-    border-right: 1px solid var(--border);
+    border-right: 2px solid var(--accent-violet);
 }
 
 .brand {
@@ -65,10 +74,11 @@ button {
     place-items: center;
     width: 38px;
     height: 38px;
-    border-radius: 12px;
+    border: 2px solid var(--accent-violet);
+    border-radius: 4px;
     color: #fff;
-    background: linear-gradient(135deg, #9b8cff, #6554c9);
-    box-shadow: 0 5px 20px rgba(125, 103, 226, 0.25);
+    background: var(--accent-pink-soft);
+    box-shadow: 3px 3px 0 var(--window-shadow);
 }
 
 .brand-name {
@@ -229,8 +239,8 @@ button {
     justify-content: space-between;
     height: 74px;
     padding: 0 38px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(18, 19, 25, 0.72);
+    border-bottom: 2px solid var(--accent-violet);
+    background: rgba(255, 250, 255, 0.92);
 }
 
 .breadcrumb {
@@ -246,7 +256,7 @@ button {
 }
 
 .breadcrumb strong {
-    color: #e2e3ec;
+    color: var(--text);
     font-weight: 600;
 }
 
@@ -308,6 +318,7 @@ button {
     box-shadow: 0 0 10px rgba(90, 201, 154, 0.35);
 }
 
+/* Главная страница и сводные карточки */
 .page-content {
     max-width: 1500px;
     padding: 36px 38px 22px;
@@ -428,8 +439,7 @@ button {
     justify-content: space-between;
 }
 
-.card-icon,
-.note-icon {
+.card-icon {
     display: grid;
     place-items: center;
     width: 35px;
@@ -532,8 +542,11 @@ button {
     }
 
 .note-icon {
+    display: grid;
+    place-items: center;
     width: 36px;
     height: 36px;
+    border-radius: 10px;
     flex-shrink: 0;
 }
 
@@ -548,12 +561,12 @@ button {
     .note-info strong {
         color: #d8d9e4;
         font-size: 11px;
-        font-weight: 50;
+        font-weight: 500;
         min-width: 0;
         overflow-wrap: anywhere;
         white-space: normal;
         word-break: break-word;
-        /* ������ �������� �� ������� ��ப� �������� ��࠭�. */
+        /* Ограничивает длинные заголовки двумя строками в блоке заметок. */
         display: -webkit-box;
         overflow: hidden;
         -webkit-box-orient: vertical;
@@ -635,55 +648,17 @@ button {
     justify-content: space-between;
     padding-top: 22px;
     margin-top: 25px;
-    border-top: 1px solid #252630;
-    color: #666879;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
     font-size: 10px;
 }
 
-@media (max-width: 1150px) {
-    .sidebar {
-        width: 220px;
-        min-width: 220px;
-    }
-
-    .topbar {
-        padding: 0 25px;
-    }
-
-    .page-content {
-        padding: 28px 25px 20px;
-    }
-
-    .overview-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-
-/* ��࠭�� ����⮪ */
-
+/* Список заметок и редактор */
 .notes-page {
     display: flex;
     flex-direction: column;
     gap: 28px;
 }
-
-.notes-page-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-    .notes-page-heading h1,
-    .note-editor h1 {
-        margin: 10px 0;
-        font-size: 30px;
-    }
-
-    .notes-page-heading p {
-        color: var(--text-muted, #9295a5);
-    }
 
 .notes-create-button,
 .note-delete-button {
@@ -798,8 +773,6 @@ button {
         margin: 0 0 10px;
     }
 
-/* ������� ����⮪ */
-
 .note-editor {
     display: flex;
     flex-direction: column;
@@ -895,243 +868,188 @@ button {
         color: inherit;
     }
 
-/* ������� */
-
-@media (max-width: 700px) {
-    .notes-page-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .note-editor-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .note-editor-actions {
-        width: 100%;
-        justify-content: flex-start;
-    }
-
-    .note-title-input {
-        font-size: 20px;
-    }
-}
 
 /* Файловый менеджер */
-.files-page { 
-display: flex; 
-flex-direction: 
-column; gap: 18px; 
+.files-page {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.files-heading, .files-toolbar { 
-display: flex; 
-align-items: center; 
-justify-content: space-between; 
-gap: 16px; 
+.files-heading,
+.files-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
-.files-heading h1 { 
-margin: 8px 0 5px; 
-font-size: 28px;
-color: #e795f7ca;
+.files-heading h1 {
+    margin: 8px 0 5px;
+    color: #e795f7ca;
+    font-size: 28px;
 }
 
-.files-heading p, .files-footnote, .files-notice { 
-margin: 0; 
-color: var(--muted); 
-font-size: 12px; 
+.files-heading p,
+.files-footnote,
+.files-notice {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
 }
 
-.files-toolbar, .files-table-wrap { 
-padding: 14px 16px; 
-border: 2px solid var(--accent-violet); 
-border-radius: 4px; background: var(--panel); 
-box-shadow: 3px 3px 0 var(--window-shadow); 
-}
-
-.files-breadcrumbs { 
-display: flex; 
-align-items: center; 
-gap: 9px; 
-min-width: 0; 
-color: var(--muted); 
-font-size: 12px; 
-}
-
-.files-breadcrumbs > span { 
-overflow: hidden; 
-text-overflow: ellipsis; 
-white-space: nowrap; 
-}
-
-.files-crumb, .files-action { 
-display: inline-flex; 
-align-items: center; 
-justify-content: center; 
-gap: 8px; 
-padding: 9px 12px; 
-border: 2px solid var(--accent-violet); 
-border-radius: 3px; 
-color: var(--accent-violet); 
-background: var(--panel); 
-font: inherit; 
-font-size: 12px; 
-font-weight: 600; 
-cursor: pointer; 
-}
-
-.files-action.primary { 
-color: #fff; 
-background: var(--accent-violet); 
-}
-
-.files-action:disabled { 
-opacity: .55; 
-cursor: wait; 
-}
-
-.files-table { 
-width: 100%; 
-border-collapse: collapse; 
-text-align: left; 
-font-size: 12px; 
-}
-
-.files-table th { 
-padding: 9px 12px; 
-color: var(--muted); 
-font-weight: 600; 
-}
-
-.files-table td { 
-padding: 8px 12px; 
-border-top: 1px solid var(--border); 
-color: var(--muted); 
-}
-
-.files-table th:first-child, .files-table td:first-child { 
-width: 58%; 
-color: var(--text); 
-}
-
-.file-row button, .file-name { 
-display: inline-flex; 
-align-items: center; 
-gap: 10px; 
-min-width: 0; 
-border: 0; 
-color: var(--text); 
-background: none; 
-font: inherit; 
-text-align: left; 
-overflow-wrap: anywhere; 
-}
-
-.file-row button { 
-cursor: pointer; 
-}
-
-.file-row button:hover { 
-color: var(--accent-violet); 
-}
-
-.file-row button svg, .file-name svg { 
-flex: 0 0 auto; 
-color: var(--accent-violet); 
-}
-
-.file-name small { 
-color: var(--muted); 
-}
-
-.parent-row button { 
-color: var(--muted); 
-}
-
-.files-empty { 
-height: 110px; 
-color: var(--muted) !important; 
-text-align: center; 
-}
-
-.files-empty svg { 
-display: block; 
-margin: 0 auto 8px; 
-}
-
-.files-message { 
-padding: 11px 14px; 
-border: 1px solid #369b75; 
-color: #23845f; 
-background: #e6f8ef; 
-font-size: 12px; 
-}
-
-.files-notice { 
-padding: 10px 12px; 
-border-left: 
-3px solid #d59a3d; 
-background: #fff5df; 
-}
-
-.files-footnote { 
-line-height: 1.6; 
-overflow-wrap: anywhere; 
-}
-
-.overview-card:nth-child(3) .card-footnote { 
-display: -webkit-box; 
-overflow: hidden; 
--webkit-box-orient: vertical; 
--webkit-line-clamp: 2; 
-overflow-wrap: anywhere; 
-}
-
-@media (max-width: 800px) { .files-heading, .files-toolbar { align-items: flex-start; flex-direction: column; } .files-table th:nth-child(3), .files-table td:nth-child(3) { display: none; } .files-table th:first-child, .files-table td:first-child { width: auto; } }
-
-/* ���� Personal Hub: ���⥫�� 䮭, 宫���� ������ � �ન� ��業��. */
-:root {
-    --bg: #f3eafa;
-    --sidebar: #e4e4fa;
-    --panel: #fffaff;
-    --panel-hover: #f4e6fb;
-    --border: #8063c7;
-    --muted: #706783;
-    --text: #302744;
-    --accent: #dc55aa;
-    --accent-cyan: #51bbd0;
-    --accent-violet: #6244d8;
-    --accent-pink-soft: #f7c9e8;
-    --window-shadow: #c9b5e8;
-}
-
-/* ������ �⪠ ���������� ���ᥫ�� ���� �� ��७ᮢ. */
-.app-shell {
-    background-color: var(--bg);
-    background-image: linear-gradient(rgba(111, 84, 177, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 84, 177, 0.045) 1px, transparent 1px);
-    background-size: 12px 12px;
-    color: var(--text);
-}
-
-.sidebar {
-    background: var(--sidebar);
-    border-right: 2px solid var(--accent-violet);
-}
-
-.brand-mark {
+.files-toolbar,
+.files-table-wrap {
+    padding: 14px 16px;
     border: 2px solid var(--accent-violet);
     border-radius: 4px;
-    color: #fff;
-    background: var(--accent-pink-soft);
+    background: var(--panel);
     box-shadow: 3px 3px 0 var(--window-shadow);
 }
 
+.files-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.files-breadcrumbs > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.files-crumb,
+.files-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 2px solid var(--accent-violet);
+    border-radius: 3px;
+    color: var(--accent-violet);
+    background: var(--panel);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.files-action.primary {
+    color: #fff;
+    background: var(--accent-violet);
+}
+
+.files-action:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.files-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+.files-table th {
+    padding: 9px 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.files-table td {
+    padding: 8px 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.files-table th:first-child,
+.files-table td:first-child {
+    width: 58%;
+    color: var(--text);
+}
+
+.file-row button,
+.file-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    border: 0;
+    color: var(--text);
+    background: none;
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.file-row button {
+    cursor: pointer;
+}
+
+.file-row button:hover {
+    color: var(--accent-violet);
+}
+
+.file-row button svg,
+.file-name svg {
+    flex: 0 0 auto;
+    color: var(--accent-violet);
+}
+
+.file-name small,
+.parent-row button {
+    color: var(--muted);
+}
+
+.files-empty {
+    height: 110px;
+    color: var(--muted) !important;
+    text-align: center;
+}
+
+.files-empty svg {
+    display: block;
+    margin: 0 auto 8px;
+}
+
+.files-message {
+    padding: 11px 14px;
+    border: 1px solid #369b75;
+    color: #23845f;
+    background: #e6f8ef;
+    font-size: 12px;
+}
+
+.files-notice {
+    padding: 10px 12px;
+    border-left: 3px solid #d59a3d;
+    background: #fff5df;
+}
+
+.files-footnote {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.overview-card:nth-child(3) .card-footnote {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+}
+
+/* Цветовая тема: общие цвета, рамки и декоративные состояния */
+
 .brand-name,
 .welcome-section h1,
-.section-heading h2,
-.notes-page-heading h1 {
+.section-heading h2 {
     color: var(--text);
 }
 
@@ -1158,19 +1076,6 @@ overflow-wrap: anywhere;
         background: #f7e0f2;
         box-shadow: 2px 2px 0 var(--window-shadow);
     }
-
-.active-indicator {
-    background: var(--accent);
-}
-
-.topbar {
-    border-bottom: 2px solid var(--accent-violet);
-    background: rgba(255, 250, 255, 0.92);
-}
-
-.breadcrumb strong {
-    color: var(--text);
-}
 
 .search-box,
 .storage-card,
@@ -1279,19 +1184,14 @@ overflow-wrap: anywhere;
         color: var(--muted);
     }
 
-.page-footer {
-    border-color: var(--border);
-    color: var(--muted);
-}
-
-/* �����頥� ��४���⥫� �冷� � �᭮���� ������� ᮧ����� ����⪨. */
+/* Переключатель карточного и строкового вида заметок */
 .notes-heading-actions {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-/* ������⭠� ������ ᬥ�� �।�⠢����� ᯨ᪠ ����⮪. */
+/* Переключает список между карточками и компактными строками. */
 .notes-view-toggle {
     display: grid;
     place-items: center;
@@ -1316,20 +1216,18 @@ overflow-wrap: anywhere;
         outline-offset: 3px;
     }
 
-/* � ��ப���� ०��� ������ ����⪠ �������� �⤥���� ��ਧ��⠫��� ������. */
+/* В строковом режиме скрываем содержимое и раскладываем карточку в ряд. */
 .notes-grid--list {
     display: flex;
     flex-direction: column;
     gap: 0;
 }
 
-    /* ���뢠�� ������ � ᮤ�ন���: � �⮬ ०��� �㦭� ⮫쪮 �������� � ���. */
     .notes-grid--list .notes-card-top,
     .notes-grid--list .notes-card p {
         display: none;
     }
 
-    /* �������� ᫥��, ��� ��᫥����� ��࠭���� �ࠢ�. */
     .notes-grid--list .notes-card {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -1367,7 +1265,59 @@ overflow-wrap: anywhere;
             transform: none;
         }
 
+/* Адаптация экранов на узкой ширине */
+@media (max-width: 1150px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .topbar {
+        padding: 0 25px;
+    }
+
+    .page-content {
+        padding: 28px 25px 20px;
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .files-heading,
+    .files-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .files-table th:nth-child(3),
+    .files-table td:nth-child(3) {
+        display: none;
+    }
+
+    .files-table th:first-child,
+    .files-table td:first-child {
+        width: auto;
+    }
+}
+
 @media (max-width: 700px) {
+    .note-editor-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .note-editor-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .note-title-input {
+        font-size: 20px;
+    }
+
     .notes-heading-actions {
         width: 100%;
         justify-content: space-between;
