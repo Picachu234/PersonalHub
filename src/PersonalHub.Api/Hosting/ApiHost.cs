@@ -55,6 +55,7 @@ public static class ApiHost
                 .GetRequiredService<PersonalHubDbContext>();
 
             dbContext.Database.Migrate();
+            dbContext.Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS FileManagerSettings (Id INTEGER NOT NULL PRIMARY KEY, Path TEXT NULL)");
         }
 
         if (app.Environment.IsDevelopment())

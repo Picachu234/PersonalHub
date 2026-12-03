@@ -19,8 +19,4 @@
     <ProjectReference Include="..\PersonalHub.Infrastructure\PersonalHub.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-	  <ProjectReference Include="..\PersonalHub.Infrastructure\PersonalHub.Infrastructure.csproj" />
-  </ItemGroup>
-
 </Project>

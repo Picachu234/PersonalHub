@@ -58,4 +58,5 @@ Vite проксирует `/api` на локальный API. Чтобы раб�
 ## Документы
 
 - [Модуль заметок](docs/notes-module.md)
+- [Модуль файлового менеджера](docs/files-module-plan.md)
 - [План модуля задач](docs/tasks-module-plan.md)

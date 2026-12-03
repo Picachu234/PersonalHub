@@ -11,6 +11,8 @@ import {
     deleteNote,
     type Note,
 } from "./services/notesService";
+import { getFolderStatistics, type FolderStatistics } from "./services/filesService";
+import { FilesPage } from "./components/FilesPage";
 
 import {
     Activity,
@@ -37,6 +39,7 @@ import {
 
 import "./styles.css";
 
+// Пункты бокового меню и их значки.
 const navigation = [
     { label: "Главная", icon: Home },
     { label: "Файлы", icon: Folder },
@@ -47,6 +50,7 @@ const navigation = [
     { label: "Автоматизация", icon: Workflow },
 ];
 
+// Форматирует даты заметок для списка и главной страницы.
 function formatDate(date: string) {
     return new Date(date).toLocaleString("ru-RU", {
         day: "numeric",
@@ -56,6 +60,7 @@ function formatDate(date: string) {
     });
 }
 
+// Для недавних заметок показывает время, для более старых — дату.
 function formatLastSaved(date: string) {
     const savedAt = new Date(date);
     const today = new Date();
@@ -80,6 +85,7 @@ function formatLastSaved(date: string) {
 }
 
 function App() {
+    // Состояние навигации и индикатора соединения с локальным API.
     const [activePage, setActivePage] = useState("Главная");
 
     const [systemStatus, setSystemStatus] =
@@ -88,6 +94,7 @@ function App() {
     const [systemError, setSystemError] =
         useState<string | null>(null);
 
+    // Данные заметок, режим списка и состояние редактора.
     const [notes, setNotes] = useState<Note[]>([]);
     // Вид списка хранится в состоянии интерфейса и не меняет сами заметки.
     const [notesView, setNotesView] = useState<"cards" | "list">("cards");
@@ -100,9 +107,35 @@ function App() {
     const [title, setTitle] = useState("");
     const [content, setContent] = useState("");
 
+    // Состояние сохранённой папки, показываемой в карточке главной страницы.
     const [saving, setSaving] = useState(false);
+    const [folderStats, setFolderStats] = useState<FolderStatistics | null>(null);
+    const [folderStatsError, setFolderStatsError] = useState<string | null>(null);
 
-    // Проверка состояния API
+    // Загружает сводку папки и используется также после смены отслеживаемого пути.
+    const loadFolderStats = async () => {
+        try {
+            setFolderStats(await getFolderStatistics());
+            setFolderStatsError(null);
+        } catch (error: unknown) {
+            setFolderStats(null);
+            setFolderStatsError(error instanceof Error ? error.message : "Не удалось подсчитать папку");
+        }
+    };
+
+    useEffect(() => { void loadFolderStats(); }, []);
+
+    // Переводит размер папки в удобные для карточки единицы.
+    const formatBytes = (bytes: number) => {
+        if (bytes < 1024) return `${bytes} Б`;
+        const units = ["КБ", "МБ", "ГБ", "ТБ"];
+        let value = bytes / 1024;
+        let unit = 0;
+        while (value >= 1024 && unit < units.length - 1) { value /= 1024; unit++; }
+        return `${value.toLocaleString("ru-RU", { maximumFractionDigits: 1 })} ${units[unit]}`;
+    };
+
+    // Верхний индикатор API обновляется периодически, пока открыт интерфейс.
     useEffect(() => {
         let isMounted = true;
 
@@ -138,7 +171,7 @@ function App() {
         };
     }, []);
 
-    // Загрузка заметок
+    // Загружает заметки для страницы заметок и блока недавних заметок.
     const loadNotes = async () => {
         // Список загружается повторно после CRUD-операций и используется на dashboard.
         setNotesLoading(true);
@@ -162,7 +195,8 @@ function App() {
         void loadNotes();
     }, []);
 
-    // Открыть создание заметки
+    // Действия редактора: создать, открыть, закрыть, сохранить или удалить заметку.
+    // Открывает пустую форму новой заметки.
     const handleCreate = () => {
         setSelectedNote(null);
         setTitle("");
@@ -253,8 +287,10 @@ function App() {
 
     const latestNotes = notes.slice(0, 3);
 
+    // Общая оболочка: боковая навигация, верхняя панель и активная страница.
     return (
         <div className="app-shell">
+            {/* Брендинг, переключение разделов и сведения о локальном профиле. */}
             <aside className="sidebar">
                 <div className="brand">
                     <div className="brand-mark">
@@ -276,7 +312,7 @@ function App() {
                             key={label}
                             type="button"
                             onClick={() => {
-                                if (label === "Главная" || label === "Заметки") {
+                                if (label === "Главная" || label === "Заметки" || label === "Файлы") {
                                     handleCloseEditor();
                                     setActivePage(label);
                                 }
@@ -320,6 +356,7 @@ function App() {
                 </div>
             </aside>
 
+            {/* Верхняя панель контекста и контейнер содержимого текущей страницы. */}
             <main className="main-content">
                 <header className="topbar">
                     <div className="breadcrumb">
@@ -343,6 +380,7 @@ function App() {
                 </header>
 
                 <div className="page-content">
+                    {/* Главная: приветствие, сводные карточки и последние заметки. */}
                     {activePage === "Главная" && !isCreating && (
                         <>
                             <section className="welcome-section">
@@ -406,12 +444,12 @@ function App() {
                                             </div>
                                             <span className="card-tag">Файлы</span>
                                         </div>
-                                        <div className="card-value">136</div>
+                                        <div className="card-value">{folderStats ? folderStats.files.toLocaleString("ru-RU") : "—"}</div>
                                         <div className="card-title">
-                                            Файлов в пространстве
+                                            Файлов · {folderStats?.folders.toLocaleString("ru-RU") ?? "—"} папок
                                         </div>
                                         <div className="card-footnote">
-                                            Локальное хранилище
+                                            {folderStatsError || (folderStats ? `${formatBytes(folderStats.bytes)} · ${folderStats.path}` : "Подсчёт содержимого…")}
                                         </div>
                                     </article>
 
@@ -549,6 +587,7 @@ function App() {
                         </>
                     )}
 
+                    {/* Каталог заметок: переключение вида, пустое состояние и список. */}
                     {activePage === "Заметки" && !isCreating && (
                         <section className="notes-page">
                             <div className="notes-heading-actions">
@@ -635,6 +674,12 @@ function App() {
                         </section>
                     )}
 
+                    {/* Файловый менеджер вынесен в отдельный экран и компонент. */}
+                    {activePage === "Файлы" && !isCreating && (
+                        <FilesPage onTrackedFolderChanged={() => void loadFolderStats()} />
+                    )}
+
+                    {/* Редактор общей для создания и изменения заметки. */}
                     {activePage === "Заметки" && isCreating && (
                         <section className="note-editor">
                             <div className="note-editor-heading">
@@ -711,6 +756,7 @@ function App() {
                         </section>
                     )}
 
+                    {/* Заглушки ещё не реализованных разделов приложения. */}
                     {activePage !== "Главная" && activePage !== "Заметки" && (
                         <section className="placeholder-page">
                             <Sparkles size={30} />
@@ -719,6 +765,7 @@ function App() {
                         </section>
                     )}
 
+                    {/* Подвал страницы с названием и статусом приложения. */}
                     <footer className="page-footer">
                         <span>Personal Hub</span>
                         <span>Локальное приложение · Предварительный интерфейс</span>

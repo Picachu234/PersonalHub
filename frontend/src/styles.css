@@ -553,7 +553,7 @@ button {
         overflow-wrap: anywhere;
         white-space: normal;
         word-break: break-word;
-        /* Длинные названия не растягивают строку главного экрана. */
+        /* ������ �������� �� ������� ��ப� �������� ��࠭�. */
         display: -webkit-box;
         overflow: hidden;
         -webkit-box-orient: vertical;
@@ -660,7 +660,7 @@ button {
 }
 
 
-/* Страница заметок */
+/* ��࠭�� ����⮪ */
 
 .notes-page {
     display: flex;
@@ -798,7 +798,7 @@ button {
         margin: 0 0 10px;
     }
 
-/* Редактор заметок */
+/* ������� ����⮪ */
 
 .note-editor {
     display: flex;
@@ -895,7 +895,7 @@ button {
         color: inherit;
     }
 
-/* Адаптация */
+/* ������� */
 
 @media (max-width: 700px) {
     .notes-page-heading {
@@ -918,7 +918,180 @@ button {
     }
 }
 
-/* Тема Personal Hub: пастельный фон, холодные панели и яркие акценты. */
+/* Файловый менеджер */
+.files-page { 
+display: flex; 
+flex-direction: 
+column; gap: 18px; 
+}
+
+.files-heading, .files-toolbar { 
+display: flex; 
+align-items: center; 
+justify-content: space-between; 
+gap: 16px; 
+}
+
+.files-heading h1 { 
+margin: 8px 0 5px; 
+font-size: 28px;
+color: #e795f7ca;
+}
+
+.files-heading p, .files-footnote, .files-notice { 
+margin: 0; 
+color: var(--muted); 
+font-size: 12px; 
+}
+
+.files-toolbar, .files-table-wrap { 
+padding: 14px 16px; 
+border: 2px solid var(--accent-violet); 
+border-radius: 4px; background: var(--panel); 
+box-shadow: 3px 3px 0 var(--window-shadow); 
+}
+
+.files-breadcrumbs { 
+display: flex; 
+align-items: center; 
+gap: 9px; 
+min-width: 0; 
+color: var(--muted); 
+font-size: 12px; 
+}
+
+.files-breadcrumbs > span { 
+overflow: hidden; 
+text-overflow: ellipsis; 
+white-space: nowrap; 
+}
+
+.files-crumb, .files-action { 
+display: inline-flex; 
+align-items: center; 
+justify-content: center; 
+gap: 8px; 
+padding: 9px 12px; 
+border: 2px solid var(--accent-violet); 
+border-radius: 3px; 
+color: var(--accent-violet); 
+background: var(--panel); 
+font: inherit; 
+font-size: 12px; 
+font-weight: 600; 
+cursor: pointer; 
+}
+
+.files-action.primary { 
+color: #fff; 
+background: var(--accent-violet); 
+}
+
+.files-action:disabled { 
+opacity: .55; 
+cursor: wait; 
+}
+
+.files-table { 
+width: 100%; 
+border-collapse: collapse; 
+text-align: left; 
+font-size: 12px; 
+}
+
+.files-table th { 
+padding: 9px 12px; 
+color: var(--muted); 
+font-weight: 600; 
+}
+
+.files-table td { 
+padding: 8px 12px; 
+border-top: 1px solid var(--border); 
+color: var(--muted); 
+}
+
+.files-table th:first-child, .files-table td:first-child { 
+width: 58%; 
+color: var(--text); 
+}
+
+.file-row button, .file-name { 
+display: inline-flex; 
+align-items: center; 
+gap: 10px; 
+min-width: 0; 
+border: 0; 
+color: var(--text); 
+background: none; 
+font: inherit; 
+text-align: left; 
+overflow-wrap: anywhere; 
+}
+
+.file-row button { 
+cursor: pointer; 
+}
+
+.file-row button:hover { 
+color: var(--accent-violet); 
+}
+
+.file-row button svg, .file-name svg { 
+flex: 0 0 auto; 
+color: var(--accent-violet); 
+}
+
+.file-name small { 
+color: var(--muted); 
+}
+
+.parent-row button { 
+color: var(--muted); 
+}
+
+.files-empty { 
+height: 110px; 
+color: var(--muted) !important; 
+text-align: center; 
+}
+
+.files-empty svg { 
+display: block; 
+margin: 0 auto 8px; 
+}
+
+.files-message { 
+padding: 11px 14px; 
+border: 1px solid #369b75; 
+color: #23845f; 
+background: #e6f8ef; 
+font-size: 12px; 
+}
+
+.files-notice { 
+padding: 10px 12px; 
+border-left: 
+3px solid #d59a3d; 
+background: #fff5df; 
+}
+
+.files-footnote { 
+line-height: 1.6; 
+overflow-wrap: anywhere; 
+}
+
+.overview-card:nth-child(3) .card-footnote { 
+display: -webkit-box; 
+overflow: hidden; 
+-webkit-box-orient: vertical; 
+-webkit-line-clamp: 2; 
+overflow-wrap: anywhere; 
+}
+
+@media (max-width: 800px) { .files-heading, .files-toolbar { align-items: flex-start; flex-direction: column; } .files-table th:nth-child(3), .files-table td:nth-child(3) { display: none; } .files-table th:first-child, .files-table td:first-child { width: auto; } }
+
+/* ���� Personal Hub: ���⥫�� 䮭, 宫���� ������ � �ન� ��業��. */
 :root {
     --bg: #f3eafa;
     --sidebar: #e4e4fa;
@@ -934,7 +1107,7 @@ button {
     --window-shadow: #c9b5e8;
 }
 
-/* Мелкая сетка напоминает пиксельные обои из референсов. */
+/* ������ �⪠ ���������� ���ᥫ�� ���� �� ��७ᮢ. */
 .app-shell {
     background-color: var(--bg);
     background-image: linear-gradient(rgba(111, 84, 177, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 84, 177, 0.045) 1px, transparent 1px);
@@ -1111,14 +1284,14 @@ button {
     color: var(--muted);
 }
 
-/* Размещает переключатель рядом с основной кнопкой создания заметки. */
+/* �����頥� ��४���⥫� �冷� � �᭮���� ������� ᮧ����� ����⪨. */
 .notes-heading-actions {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-/* Компактная кнопка смены представления списка заметок. */
+/* ������⭠� ������ ᬥ�� �।�⠢����� ᯨ᪠ ����⮪. */
 .notes-view-toggle {
     display: grid;
     place-items: center;
@@ -1143,20 +1316,20 @@ button {
         outline-offset: 3px;
     }
 
-/* В строковом режиме каждая заметка занимает отдельную горизонтальную полосу. */
+/* � ��ப���� ०��� ������ ����⪠ �������� �⤥���� ��ਧ��⠫��� ������. */
 .notes-grid--list {
     display: flex;
     flex-direction: column;
     gap: 0;
 }
 
-    /* Скрываем иконки и содержимое: в этом режиме нужны только название и дата. */
+    /* ���뢠�� ������ � ᮤ�ন���: � �⮬ ०��� �㦭� ⮫쪮 �������� � ���. */
     .notes-grid--list .notes-card-top,
     .notes-grid--list .notes-card p {
         display: none;
     }
 
-    /* Название слева, дата последнего сохранения справа. */
+    /* �������� ᫥��, ��� ��᫥����� ��࠭���� �ࠢ�. */
     .notes-grid--list .notes-card {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
